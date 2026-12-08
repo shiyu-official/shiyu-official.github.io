@@ -20,6 +20,7 @@
       "Cin8OH28Gx4"
     ],
     "taiko": [
+      "VW6l1STsWY4",
       "CwTDloxucFA",
       "bd81ZDJC1bI",
       "LGhOwNPhDt8",
@@ -33,12 +34,17 @@
       "EkLtsQLsIms",
       "OAZtT2Kv1Ho",
       "q27UxniTtzo",
-      "Lt1xvF6YrFY",
-      "pqWP3120aDc"
+      "Lt1xvF6YrFY"
     ]
   },
   "blog": [],
   "news": [
+    {
+      "date": "2026.12.08",
+      "tag": "新着動画",
+      "new": true,
+      "text": "太鼓の達人チャンネル に新しい動画「449.百鬼夜行(達人)【太鼓の達人】」を公開しました。"
+    },
     {
       "date": "2026.12.06",
       "tag": "新着動画",
@@ -62,12 +68,6 @@
       "tag": "新着動画",
       "new": true,
       "text": "太鼓の達人チャンネル に新しい動画「446.シル・ヴ・プレジデント(裏)【太鼓の達人】」を公開しました。"
-    },
-    {
-      "date": "2026.12.02",
-      "tag": "新着動画",
-      "new": true,
-      "text": "Re:しゆ に新しい動画「Wv-14.特急『うずしお22号 徳島→高松』【車窓】」を公開しました。"
     }
   ]
 }
