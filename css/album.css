@@ -1,0 +1,58 @@
+/* =============================================================
+   album.css — ラーメン（ramen.html）と旅のアルバム（travel.html）
+   写真カード／絞り込み／写真の拡大表示
+   ============================================================= */
+
+.al-head { text-align: center; }
+.al-head .lead { margin-inline: auto; }
+.al-count { font-family: var(--accent-font); font-variant-numeric: lining-nums; font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 600; color: var(--primary-dark-color); line-height: 1.3; margin-top: .8rem; }
+.al-count small { font-family: var(--base-font); font-size: .5em; font-weight: 500; margin: 0 .6em 0 .15em; }
+.al-empty { text-align: center; color: var(--muted-color); padding: 3rem 1rem; }
+
+/* 絞り込み */
+.al-filter { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem .8rem; margin: 0 0 clamp(1.4rem, 3vw, 2.2rem); }
+.al-filter button, .al-filter select, .al-filter input {
+  font: inherit; font-size: .95rem; line-height: 1.4; min-height: 44px; padding: .4em 1.2em;
+  border: 1px solid var(--primary-dark-color); border-radius: 999px; background: #fff; color: var(--primary-dark-color);
+}
+.al-filter button[aria-pressed="true"] { background: var(--primary-dark-color); color: #fff; }
+.al-filter input { width: 15em; max-width: 100%; }
+.al-filter :focus-visible { outline: 3px solid var(--primary-color); outline-offset: 2px; }
+
+/* 写真カード */
+.al-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: clamp(.9rem, 1.6vw, 1.5rem); }
+.al-card { border: 1px solid var(--bg-border-color); border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: var(--shadow-1); display: flex; flex-direction: column; color: inherit; }
+.al-open { display: block; width: 100%; padding: 0; border: 0; background: var(--light-color); aspect-ratio: 4 / 3; overflow: hidden; }
+.al-open img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.al-card:hover img { transform: scale(1.04); }
+.al-open:focus-visible { outline-offset: -3px; }
+.al-body { padding: .8rem 1rem 1rem; }
+.al-name { font-weight: 600; line-height: 1.5; }
+.al-meta { display: flex; flex-wrap: wrap; gap: .1rem .8rem; margin-top: .3rem; color: var(--muted-color); font-size: .85rem; line-height: 1.6; }
+.al-more { text-align: center; margin-top: 1.8rem; }
+
+/* 旅の一覧 */
+.tr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 430px)); justify-content: center; gap: clamp(1.1rem, 2vw, 1.8rem); }
+.tr-grid .al-thumb { aspect-ratio: 3 / 2; overflow: hidden; background: var(--light-color); }
+.tr-grid .al-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.tr-grid .al-name { font-size: 1.15rem; color: var(--primary-dark-color); }
+.tr-grid .al-text { margin-top: .4rem; font-size: .92rem; line-height: 1.8; }
+.tr-grid .al-card:hover { filter: none; }
+
+/* 旅の写真 */
+.tr-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.3rem 1rem; max-width: 1400px; margin-inline: auto; }
+.tr-photos figure { margin: 0; }
+.tr-photos .al-open { border-radius: var(--radius); }
+.tr-photos figcaption { padding: .45rem .3rem 0; font-size: .92rem; line-height: 1.6; }
+
+/* 拡大表示 */
+.al-view { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8, 18, 28, .94); color: #fff; }
+.al-view[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.al-view::backdrop { background: rgba(8, 18, 28, .94); }
+.al-view img { width: 100%; height: 100%; object-fit: contain; padding: 3.6rem .5rem .5rem; }
+.al-view p { text-align: center; padding: .6rem 5rem 1.4rem; line-height: 1.6; min-height: 4.4rem; }
+.al-view button { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .6); background: rgba(8, 18, 28, .7); color: #fff; font-size: 1.1rem; display: grid; place-items: center; }
+.al-view button:focus-visible { outline-color: #fff; }
+.al-close { top: 10px; right: 12px; }
+.al-prev { left: 12px; bottom: 14px; }
+.al-next { right: 12px; bottom: 14px; }

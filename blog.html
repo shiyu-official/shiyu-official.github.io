@@ -12,7 +12,7 @@
   gtag('config', 'G-CRY661TJ9H');
 </script>
 <title>ブログ｜-志遊- shiyu's station</title>
-<meta name="description" content="-志遊-（shiyu's station）のブログ。旅の余白や制作の裏側を綴ります。現在準備中です。">
+<meta name="description" content="-志遊-（shiyu's station）のブログ。旅の余白や制作の裏側を綴ります。">
 <link rel="canonical" href="https://shiyu-official.github.io/blog.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="-志遊-｜shiyu's station">
@@ -38,6 +38,9 @@
   .placeholder .badge-soon { display:inline-block; font-family:var(--accent-font); letter-spacing:.2em; text-transform:uppercase;
     color:var(--primary-color); border:1px solid var(--primary-color); border-radius:999px; padding:.3em 1.2em; margin-bottom:1rem; }
   .placeholder p { color:var(--muted-color); }
+  #blog-list { grid-template-columns:repeat(auto-fill, minmax(min(100%,300px),1fr)); }
+  #blog-list[hidden] { display:none; }
+  .blog-excerpt { padding:0 1.05rem .6rem; font-size:.9rem; line-height:1.8; color:#46535f; }
 </style>
 <meta name="theme-color" content="#5c89af">
 </head>
@@ -53,7 +56,8 @@
           <div class="sub"><a href="index.html#latest">最新動画</a><a href="index.html#rail">旅行・交通</a><a href="index.html#taiko">太鼓の達人</a></div></li>
         <li><a href="index.html#category">カテゴリ</a></li>
         <li><a href="blog.html" aria-current="page">ブログ</a></li>
-        <li><a href="kiroku.html">旅の記録</a></li>
+        <li class="has-drawer"><a href="kiroku.html">旅の記録 <i class="fa-solid fa-chevron-down" aria-hidden="true" style="font-size:.7em;"></i></a>
+          <div class="sub"><a href="kiroku.html">乗りつぶし・踏破</a><a href="travel.html">旅のアルバム</a><a href="ramen.html">ラーメン</a></div></li>
         <li><a href="index.html#links">チャンネル</a></li>
         <li><a href="contact.html">お問い合わせ</a></li>
       </ul>
@@ -86,6 +90,7 @@
       <nav class="footer__map" aria-label="サイトマップ"><ul>
         <li><a href="index.html">ホーム</a></li><li><a href="index.html#rail">旅行・交通</a></li>
         <li><a href="index.html#taiko">太鼓の達人</a></li><li><a href="kiroku.html">旅の記録</a></li>
+        <li><a href="travel.html">旅のアルバム</a></li><li><a href="ramen.html">ラーメン</a></li>
         <li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li>
         <li><a href="privacy.html">プライバシーポリシー</a></li>
       </ul></nav>
@@ -130,10 +135,11 @@
     var thumb = p.thumb
       ? '<div class="card__thumb"><img src="' + esc(p.thumb) + '" alt="" loading="lazy"></div>'
       : '<div class="card__thumb"><img src="images/ogp.png" alt="" loading="lazy"></div>';
-    var date = p.date ? '<p class="card__meta">' + esc(p.date.replace(/-/g, ".")) + "</p>" : "";
-    var excerpt = p.excerpt ? '<p class="card__meta">' + esc(p.excerpt) + "</p>" : "";
-    return '<a class="card" href="' + esc(p.url || "#") + '">' + thumb + date +
-           '<p class="card__title">' + esc(p.title || "") + "</p>" + excerpt + "</a>";
+    var meta = [p.date ? p.date.replace(/-/g, ".") : "", p.category || ""].filter(Boolean).join(" ・ ");
+    var excerpt = p.excerpt ? '<p class="blog-excerpt">' + esc(p.excerpt) + "</p>" : "";
+    return '<a class="card" href="' + esc(p.url || "#") + '">' + thumb +
+           '<p class="card__title">' + esc(p.title || "") + "</p>" + excerpt +
+           '<p class="card__meta">' + esc(meta) + "</p></a>";
   }
 
   if (typeof fetch === "undefined") return;
@@ -149,3 +155,5 @@
     .catch(function () { /* 取得失敗時は準備中表示のまま */ });
 })();
 </script>
+</body>
+</html>

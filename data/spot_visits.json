@@ -1,8 +1,8 @@
 {
   "meta": {
-    "generated": "2026-07-13T21:10:06.264973",
+    "generated": "2026-11-09T22:56:00.261518",
     "totalSpots": 51,
-    "visitedSpots": 32,
+    "visitedSpots": 35,
     "spotsVersion": 4
   },
   "categories": [
@@ -34,7 +34,7 @@
           "radiusM": 1500,
           "group": "有馬温泉_兵庫県",
           "autoDetected": true,
-          "firstVisit": "2024-06-14",
+          "firstVisit": "2024-06-15",
           "lastVisit": "2026-05-30",
           "visitDays": 2
         },
@@ -69,7 +69,7 @@
           "radiusM": 1500,
           "group": "有馬温泉_兵庫県",
           "autoDetected": true,
-          "firstVisit": "2024-06-14",
+          "firstVisit": "2024-06-15",
           "lastVisit": "2026-05-30",
           "visitDays": 2
         },
@@ -82,8 +82,8 @@
           "radiusM": 1500,
           "autoDetected": true,
           "firstVisit": "2023-11-04",
-          "lastVisit": "2026-07-12",
-          "visitDays": 8
+          "lastVisit": "2026-10-11",
+          "visitDays": 13
         },
         {
           "id": "makura_sakakibara",
@@ -114,10 +114,10 @@
           "lat": 33.8520748,
           "lon": 132.7864098,
           "radiusM": 1500,
-          "autoDetected": false,
-          "firstVisit": null,
-          "lastVisit": null,
-          "visitDays": 0
+          "autoDetected": true,
+          "firstVisit": "2026-09-21",
+          "lastVisit": "2026-09-21",
+          "visitDays": 1
         },
         {
           "id": "sankotou_arima",
@@ -128,7 +128,7 @@
           "radiusM": 1500,
           "group": "有馬温泉_兵庫県",
           "autoDetected": true,
-          "firstVisit": "2024-06-14",
+          "firstVisit": "2024-06-15",
           "lastVisit": "2026-05-30",
           "visitDays": 2
         },
@@ -141,11 +141,11 @@
           "radiusM": 1500,
           "autoDetected": true,
           "firstVisit": "2023-11-23",
-          "lastVisit": "2023-11-23",
-          "visitDays": 1
+          "lastVisit": "2023-11-24",
+          "visitDays": 2
         }
       ],
-      "completed": 2,
+      "completed": 3,
       "total": 3
     },
     {
@@ -175,8 +175,8 @@
           "radiusM": 1500,
           "autoDetected": true,
           "firstVisit": "2025-04-25",
-          "lastVisit": "2025-04-25",
-          "visitDays": 1
+          "lastVisit": "2025-04-26",
+          "visitDays": 2
         },
         {
           "id": "bijin_yunokawa",
@@ -187,8 +187,8 @@
           "radiusM": 1500,
           "autoDetected": true,
           "firstVisit": "2023-11-04",
-          "lastVisit": "2026-07-12",
-          "visitDays": 7
+          "lastVisit": "2026-08-23",
+          "visitDays": 11
         }
       ],
       "completed": 3,
@@ -268,7 +268,7 @@
           "radiusM": 1500,
           "group": "有馬温泉_兵庫県",
           "autoDetected": true,
-          "firstVisit": "2024-06-14",
+          "firstVisit": "2024-06-15",
           "lastVisit": "2026-05-30",
           "visitDays": 2
         },
@@ -361,8 +361,8 @@
           "radiusM": 1500,
           "autoDetected": true,
           "firstVisit": "2025-08-23",
-          "lastVisit": "2025-08-23",
-          "visitDays": 1
+          "lastVisit": "2025-08-24",
+          "visitDays": 2
         },
         {
           "id": "hitou_iya",
@@ -396,7 +396,7 @@
           "autoDetected": true,
           "firstVisit": "2025-01-20",
           "lastVisit": "2026-02-22",
-          "visitDays": 3
+          "visitDays": 4
         },
         {
           "id": "ichou_gaga",
@@ -464,8 +464,8 @@
           "lon": 132.3198285,
           "radiusM": 1500,
           "autoDetected": true,
-          "firstVisit": "2024-12-29",
-          "lastVisit": "2024-12-29",
+          "firstVisit": "2024-12-30",
+          "lastVisit": "2024-12-30",
           "visitDays": 1
         }
       ],
@@ -533,8 +533,8 @@
           "radiusM": 600,
           "autoDetected": true,
           "firstVisit": "2024-02-18",
-          "lastVisit": "2024-11-05",
-          "visitDays": 2
+          "lastVisit": "2026-09-05",
+          "visitDays": 3
         },
         {
           "id": "yakei_maya",
@@ -685,10 +685,10 @@
           "lon": 139.501941,
           "radiusM": 500,
           "group": "華厳の滝_栃木県",
-          "autoDetected": false,
-          "firstVisit": null,
-          "lastVisit": null,
-          "visitDays": 0
+          "autoDetected": true,
+          "firstVisit": "2026-09-12",
+          "lastVisit": "2026-09-12",
+          "visitDays": 1
         },
         {
           "id": "meibaku_fukuroda",
@@ -703,7 +703,7 @@
           "visitDays": 0
         }
       ],
-      "completed": 0,
+      "completed": 1,
       "total": 3
     },
     {
@@ -733,10 +733,10 @@
           "lon": 139.501941,
           "radiusM": 500,
           "group": "華厳の滝_栃木県",
-          "autoDetected": false,
-          "firstVisit": null,
-          "lastVisit": null,
-          "visitDays": 0
+          "autoDetected": true,
+          "firstVisit": "2026-09-12",
+          "lastVisit": "2026-09-12",
+          "visitDays": 1
         },
         {
           "id": "shintaki_nunobiki",
@@ -747,11 +747,11 @@
           "radiusM": 500,
           "autoDetected": true,
           "firstVisit": "2023-09-24",
-          "lastVisit": "2026-07-05",
-          "visitDays": 15
+          "lastVisit": "2026-10-12",
+          "visitDays": 18
         }
       ],
-      "completed": 1,
+      "completed": 2,
       "total": 3
     },
     {

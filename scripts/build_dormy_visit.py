@@ -92,11 +92,11 @@ def save_thumb(url, hotel_id):
         return None
     try:
         import urllib.request
-        from PIL import Image
+        from PIL import Image, ImageOps
         req = urllib.request.Request(url, headers={"User-Agent": "shiyu-dormy-bot/1.0"})
         with urllib.request.urlopen(req, timeout=30) as r:
             raw = r.read()
-        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
         w, h = im.size
         m = max(w, h)
         if m > 800:

@@ -5,9 +5,9 @@
 ## 運用の大前提
 - 完全静的サイト（GitHub Pages）。**Pages配信は「Deploy from a branch」方式**（GitHub内部が自動デプロイ）。
   Actions方式用の deploy-pages.yml は不採用（入れると赤失敗するので置かない）。
-- **ワークフロー系ファイルは push スコープ問題があるため GitHub Web画面から追加/編集**する。
+- 公開は GitHub Desktop で Commit → Push。ワークフロー系ファイルも一緒に送れる。
   Actions権限は Settings→Actions→General→Workflow permissions = **Read and write**。
-- zip全体を上げると Action 生成物がシードに戻る → 該当 Action を再runで実データに戻る（自己回復）。
+- Push の前に「サイト更新」の「公開の準備」を押し、Action が更新した内容を取り込む（古い内容で上書きしないため）。
 
 ## セクション別の現状（旅の記録 = kiroku.html）
 - **鉄道乗りつぶし**：`data/rail.json`（`scripts/build_rail.py` が生成）。JR=会社別／私鉄=乗車ある事業者の会社別バー、会社クリックで路線内訳。

@@ -72,7 +72,7 @@
   }
   function scrollToTarget($target, dur) {
     if (!$target.length) return;
-    var top = $target.offset().top - headerOffset();
+    var top = $target.offset().top - (headerOffset() || parseFloat(getComputedStyle($target[0]).scrollMarginTop) || 0);
     $("html,body").stop().animate({ scrollTop: top }, dur == null ? 500 : dur);
   }
   function bindSmoothScroll() {
@@ -451,7 +451,7 @@
     var toEl = document.getElementById("gate-to");
     var THIS = (location.pathname.split("/").pop() || "index.html");
     // ページ種別 → ラベル
-    var PAGE = { "index.html": "HOME", "": "HOME", "kiroku.html": "KIROKU", "blog.html": "BLOG", "contact.html": "CONTACT", "privacy.html": "PRIVACY" };
+    var PAGE = { "index.html": "HOME", "": "HOME", "kiroku.html": "KIROKU", "blog.html": "BLOG", "travel.html": "TRAVEL", "ramen.html": "RAMEN", "contact.html": "CONTACT", "privacy.html": "PRIVACY" };
     // ページ内セクション（＝クリックした項目）→ ラベル。ハッシュがあれば優先
     var SECTION = { "top": "HOME", "about": "ABOUT", "latest": "LATEST", "category": "CATEGORY", "rail": "RAIL", "taiko": "TAIKO", "links": "CHANNELS", "news": "NEWS", "contact": "CONTACT" };
 
@@ -466,11 +466,15 @@
     function reset() { gate.classList.remove("is-visible", "is-closing", "is-opening"); }
 
     // 到着時：改札が開く演出（URL にハッシュがあればその項目名を表示）
+    // じっくり見せるのは最初の1ページだけ。2ページ目からは待たせないよう短く開く。
     function playOpen() {
+      var again = false;
+      try { again = !!sessionStorage.getItem("gate"); sessionStorage.setItem("gate", "1"); } catch (err) { /* 使えない環境では毎回ふつうに開く */ }
       if (toEl) toEl.textContent = labelFor(location.hash, THIS);
       reset();
+      gate.classList.toggle("is-quick", again);
       gate.classList.add("is-visible", "is-opening");
-      window.setTimeout(reset, 1250);  // 開き終わったら隠す（アニメ 1.15s + 余白）
+      window.setTimeout(reset, again ? 350 : 1250);  // 開き終わったら隠す
     }
 
     // 出発時：改札が閉じてから移動（クリックした項目名を表示）
@@ -480,12 +484,13 @@
       if (toEl) toEl.textContent = labelFor(hash, file);
       reset();
       gate.classList.add("is-visible", "is-closing");
-      window.setTimeout(function () { window.location.href = href; }, 360);
+      window.setTimeout(function () { window.location.href = href; }, 180);
     }
 
     document.addEventListener("click", function (e) {
       var a = e.target.closest ? e.target.closest("a") : null;
-      if (!a) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;       // 新しいタブで開く操作はそのまま
+      if (!a || e.defaultPrevented) return;                  // スマホのメニューを開くだけの操作では移動しない
       if (a.target === "_blank" || a.hasAttribute("download")) return;
       if (a.origin && a.origin !== location.origin) return;   // 外部リンク
       if (a.pathname === location.pathname) return;            // 同一ページ内リンク

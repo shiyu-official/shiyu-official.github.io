@@ -3,6 +3,7 @@
   "index_file": "index.html",
   "latest_count": 8,
   "news_max": 5,
+  "news_video_max": 2,
   "channels": {
     "rail":  { "handle": "@Re_shiyu_travel", "name": "Re:しゆ",            "badge": "Rail",  "category": "旅行|交通",   "channel_id": "" },
     "taiko": { "handle": "@Re_shiyu_taiko",  "name": "太鼓の達人チャンネル", "badge": "Taiko", "category": "太鼓の達人", "channel_id": "" }
@@ -23,6 +24,10 @@
   },
   "news_templates": {
     "video": "{channel} に新しい動画「{title}」を公開しました。",
-    "blog": "ブログを更新しました：「{title}」"
+    "blog": "ブログを更新しました：「{title}」",
+    "travel": "旅のアルバムに{titles}を追加しました。",
+    "ramen": "ラーメンの記録を{count}杯追加しました。",
+    "dormy": "ドーミーイン踏破に{titles}を追加しました。",
+    "muni": "市区町村踏破が{count}か所増えて、{total}になりました。"
   }
 }

@@ -1,0 +1,156 @@
+{
+ "trips": [
+  {
+   "id": "toya-2026",
+   "title": "北海道（洞爺湖）",
+   "excerpt": "小幌駅・洞爺湖温泉・有珠山・遊覧船・サミット記念館",
+   "start": "2026-02-28",
+   "end": "2026-03-01",
+   "cover": "images/travel/toya-2026/20260228-5622.webp",
+   "photos": [
+    {
+     "src": "images/travel/toya-2026/20260228-5622.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "小幌駅観光"
+    },
+    {
+     "src": "images/travel/toya-2026/20260228-5666.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "洞爺湖温泉開湯100周年記念碑"
+    },
+    {
+     "src": "images/travel/toya-2026/20260228-5717.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "ホテルでの夕食"
+    },
+    {
+     "src": "images/travel/toya-2026/20260301-5729.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "洞爺湖に浮かぶ中島と羊蹄山"
+    },
+    {
+     "src": "images/travel/toya-2026/20260301-5744.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "洞爺サンパレスリゾート＆スパ"
+    },
+    {
+     "src": "images/travel/toya-2026/20260301-5754.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "有珠山展望台"
+    },
+    {
+     "src": "images/travel/toya-2026/20260301-5780.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "洞爺湖遊覧船"
+    },
+    {
+     "src": "images/travel/toya-2026/20260301-5784.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "洞爺湖サミット記念館"
+    }
+   ]
+  },
+  {
+   "id": "hagi-2026",
+   "title": "山口（萩）",
+   "excerpt": "美祢線・秋芳洞・秋吉台・松下村塾・元乃隅神社",
+   "start": "2026-01-25",
+   "end": "2026-01-26",
+   "cover": "images/travel/hagi-2026/20260125-5219.webp",
+   "photos": [
+    {
+     "src": "images/travel/hagi-2026/20260125-5219.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "美祢線 於福駅"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260125-5223.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "於福駅 プラットフォーム"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260125-5231.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "瓦そば"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260125-5237.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "秋芳洞"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260125-5247.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "鍾乳洞内（千町田）"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260125-5267.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "秋吉台（カルスト台地）"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260125-5288.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "源泉の宿　萩本陣"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260125-5297.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "松下村塾"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260125-5300.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "松陰神社"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260125-5313.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "会席料理（一部）"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260126-5342.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "山県有朋像"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260126-5360.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "龍宮の潮吹（元乃隅神社）"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260126-5368.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "崖から望む日本海"
+    },
+    {
+     "src": "images/travel/hagi-2026/20260126-5385.webp",
+     "w": 1600,
+     "h": 1200,
+     "caption": "宇部ラーメン"
+    }
+   ]
+  }
+ ]
+}

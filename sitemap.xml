@@ -3,6 +3,9 @@
   <url><loc>https://shiyu-official.github.io/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://shiyu-official.github.io/blog.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shiyu-official.github.io/kiroku.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shiyu-official.github.io/travel.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://shiyu-official.github.io/ramen.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://shiyu-official.github.io/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://shiyu-official.github.io/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://shiyu-official.github.io/blog/post-001.html</loc><lastmod>2026-03-04</lastmod></url>
 </urlset>

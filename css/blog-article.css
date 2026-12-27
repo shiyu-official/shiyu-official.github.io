@@ -5,13 +5,13 @@
 
 /* 記事ヘッダー（タイトル帯） */
 .post-head { text-align: center; margin-bottom: clamp(1.5rem, 3vw, 2.4rem); }
-.post-head .kicker { color: var(--primary-color); }
+.post-head .kicker { color: var(--primary-dark-color); }
 .post-head .post-title {
   font-size: clamp(1.5rem, 3.4vw, 2.4rem); font-weight: 600; letter-spacing: .04em;
   line-height: 1.5; color: var(--primary-dark-color); margin: .3rem 0 .6rem;
 }
 .post-meta { color: var(--muted-color); font-size: .88rem; letter-spacing: .06em; }
-.post-meta .cat { color: var(--primary-color); }
+.post-meta .cat { color: var(--primary-dark-color); }
 .post-hero { margin: clamp(1.2rem, 2.5vw, 2rem) 0 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-1); }
 .post-hero img { width: 100%; height: auto; display: block; }
 
@@ -29,7 +29,7 @@
 .post-toc-wrap { }
 .post-toc-title {
   font-family: var(--accent-font); letter-spacing: .16em; text-transform: uppercase;
-  font-size: .85rem; color: var(--primary-color); margin-bottom: .6rem;
+  font-size: .85rem; color: var(--primary-dark-color); margin-bottom: .6rem;
 }
 .post-toc { border-left: 2px solid var(--bg-border-color); }
 .post-toc ul { list-style: none; margin: 0; padding: 0; }
@@ -39,7 +39,7 @@
   font-size: .9rem; line-height: 1.5; border-left: 2px solid transparent; margin-left: -2px;
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
-.post-toc a:hover, .post-toc a.is-current { color: var(--primary-color); border-left-color: var(--primary-color); filter: none; }
+.post-toc a:hover, .post-toc a.is-current { color: var(--primary-dark-color); border-left-color: var(--primary-color); filter: none; }
 .post-toc .toc-sub a { padding-left: 1.8rem; font-size: .84rem; }
 
 /* 本文タイポグラフィ */
@@ -57,7 +57,7 @@
   scroll-margin-top: 110px;
 }
 .post p { margin: 0 0 1.4em; line-height: 2; }
-.post a { color: var(--primary-color); text-decoration: underline; }
+.post a { color: var(--primary-dark-color); text-decoration: underline; }
 .post ul, .post ol { margin: 0 0 1.4em; padding-left: 1.5em; line-height: 2; }
 .post ul { list-style: disc; }
 .post ol { list-style: decimal; }
@@ -119,3 +119,7 @@
 
 /* 記事下部の一覧へ戻る */
 .post-back { text-align: center; margin-top: clamp(2rem, 4vw, 3rem); }
+
+/* 原稿の【大きく】【色：アクセント】 */
+.post .big { font-size: 1.3em; line-height: 1.7; }
+.post .hl { color: var(--primary-dark-color); font-weight: 600; }

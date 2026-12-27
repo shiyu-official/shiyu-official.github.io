@@ -74,7 +74,7 @@
 </script>
 </head>
 
-<body>
+<body class="has-routemap">
 <div id="site">
   <a class="skip" href="#content">本文へスキップ</a>
 
@@ -96,7 +96,8 @@
         </li>
         <li><a href="#category">カテゴリ</a></li>
         <li><a href="blog.html">ブログ</a></li>
-        <li><a href="kiroku.html">旅の記録</a></li>
+        <li class="has-drawer"><a href="kiroku.html">旅の記録 <i class="fa-solid fa-chevron-down" aria-hidden="true" style="font-size:.7em;"></i></a>
+          <div class="sub"><a href="kiroku.html">乗りつぶし・踏破</a><a href="travel.html">旅のアルバム</a><a href="ramen.html">ラーメン</a></div></li>
         <li><a href="#links">チャンネル</a></li>
         <li><a href="contact.html">お問い合わせ</a></li>
       </ul>
@@ -188,6 +189,24 @@
             </figure>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== 記録の数字（js/stats.js が data/ から数える）===== -->
+    <section id="numbers" class="band band--tight">
+      <div class="wrap">
+        <div class="band-head reveal">
+          <span class="kicker">Records</span>
+          <h2 class="band-title">いまの記録</h2>
+          <span class="eki-bar" aria-hidden="true"></span>
+        </div>
+        <div class="numbers">
+          <a class="num" href="kiroku.html#noritsubushi" data-stat="rail"><span class="num__name">JR 乗りつぶし</span><span class="num__main"><span class="num__value">—</span><span class="num__unit"></span></span><span class="num__sub">&nbsp;</span></a>
+          <a class="num" href="kiroku.html#touha" data-stat="muni"><span class="num__name">市区町村 踏破</span><span class="num__main"><span class="num__value">—</span><span class="num__unit"></span></span><span class="num__sub">&nbsp;</span></a>
+          <a class="num" href="kiroku.html#spots" data-stat="spots"><span class="num__name">名所制覇</span><span class="num__main"><span class="num__value">—</span><span class="num__unit"></span></span><span class="num__sub">&nbsp;</span></a>
+          <a class="num" href="kiroku.html#dormy" data-stat="dormy"><span class="num__name">ドーミーイン踏破</span><span class="num__main"><span class="num__value">—</span><span class="num__unit"></span></span><span class="num__sub">&nbsp;</span></a>
+        </div>
+        <p class="num-links"><a href="travel.html">旅のアルバム</a><a href="ramen.html">ラーメン</a></p>
       </div>
     </section>
 
@@ -430,7 +449,7 @@
           <span class="eki-bar" aria-hidden="true"></span>
         </div>
         <dl class="news reveal">
-          <!-- AUTO:NEWS:START — 新着動画検知で自動追記（最大5件）。手動分はマーカー外に -->
+          <!-- AUTO:NEWS:START — 新着動画・記録・ブログの更新を自動追記（最大5件、動画は2件まで）。手動分はマーカー外に -->
           <div>
             <dt>2026.12.20</dt>
             <span class="tag tag--new">新着動画</span>
@@ -461,7 +480,7 @@
           <div>
             <dt>2026.06.01</dt>
             <span class="tag">サイト</span>
-            <dd>-志遊- を公開しました。ブログ・旅の記録は順次追加予定です。</dd>
+            <dd>-志遊- を公開しました。</dd>
           </div>
         </dl>
       </div>
@@ -503,6 +522,7 @@
           <li><a href="#rail">旅行・交通</a></li>
           <li><a href="#taiko">太鼓の達人</a></li>
           <li><a href="kiroku.html">旅の記録</a></li>
+        <li><a href="travel.html">旅のアルバム</a></li><li><a href="ramen.html">ラーメン</a></li>
           <li><a href="blog.html">ブログ</a></li>
           <li><a href="contact.html">お問い合わせ</a></li>
           <li><a href="privacy.html">プライバシーポリシー</a></li>
@@ -535,6 +555,7 @@
 <nav class="routemap" aria-label="ページ内の現在地（路線図）">
   <a class="routemap__stop" href="#top"><span class="routemap__dot"></span><span class="routemap__label">志遊</span></a>
   <a class="routemap__stop" href="#about"><span class="routemap__dot"></span><span class="routemap__label">紹介</span></a>
+  <a class="routemap__stop" href="#numbers"><span class="routemap__dot"></span><span class="routemap__label">記録</span></a>
   <a class="routemap__stop" href="#latest"><span class="routemap__dot"></span><span class="routemap__label">最新</span></a>
   <a class="routemap__stop" href="#rail"><span class="routemap__dot"></span><span class="routemap__label">旅行</span></a>
   <a class="routemap__stop" href="#taiko"><span class="routemap__dot"></span><span class="routemap__label">太鼓</span></a>
@@ -552,5 +573,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script src="js/reveal.js"></script>
 <script src="js/main.js"></script>
+<script src="js/stats.js"></script>
 </body>
 </html>

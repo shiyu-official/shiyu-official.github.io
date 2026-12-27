@@ -33,8 +33,8 @@
   ハンドルからチャンネルIDは自動解決します。固定したい場合は `channel_id` に `UC...` を記入。
 - `representative.rail / taiko`：代表動画の `url`（サムネイルはYouTubeから自動取得。`thumb` は未使用）。
 - `latest_count`：カルーセルに載せる最新動画の最大数。
-- `news_max`：お知らせの保持件数。
-- `news_templates`：`{channel}` `{title}` を差し込む定型文。
+- `news_max`：お知らせの表示件数。`news_video_max`：そのうち動画の件数。
+- `news_templates`：`{channel}` `{title}` などを差し込む定型文（動画・ブログ・旅・ラーメン・ドーミーイン・市区町村）。
 
 ### `data/blog.json`（ブログ更新のお知らせ用）
 記事を公開したら `posts` の先頭に追記します。

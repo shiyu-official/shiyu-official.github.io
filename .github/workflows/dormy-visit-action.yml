@@ -19,9 +19,11 @@ jobs:
   add:
     # ラベル `dormy-visit` が付いていれば動く。
     # ラベル未作成でも、フォームが付けるタイトル "[dormy] ..." で起動できるよう保険を併用。
+    # ※安全弁：リポジトリ所有者本人が立てたIssueのみ実行する。
     if: >-
-      contains(join(github.event.issue.labels.*.name, ','), 'dormy-visit') ||
-      startsWith(github.event.issue.title, '[dormy]')
+      github.event.issue.user.login == github.repository_owner &&
+      ( contains(join(github.event.issue.labels.*.name, ','), 'dormy-visit') ||
+        startsWith(github.event.issue.title, '[dormy]') )
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,10 +57,14 @@ jobs:
 
       - name: Comment result
         uses: actions/github-script@v7
+        # Issue本文由来の文字列がコードとして実行されないよう、環境変数で渡す
+        env:
+          STATUS: ${{ steps.run.outputs.status }}
+          MESSAGE: ${{ steps.run.outputs.message }}
         with:
           script: |
-            const status = "${{ steps.run.outputs.status }}";
-            const message = `${{ steps.run.outputs.message }}`;
+            const status = process.env.STATUS;
+            const message = process.env.MESSAGE;
             await github.rest.issues.createComment({
               owner: context.repo.owner, repo: context.repo.repo,
               issue_number: context.issue.number,

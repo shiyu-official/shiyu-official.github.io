@@ -77,7 +77,7 @@ a:focus-visible, button:focus-visible {
   font-family: var(--accent-font);
   font-size: clamp(1rem, 1.6vw, 1.35rem);
   letter-spacing: .18em;
-  color: var(--primary-color);
+  color: var(--primary-dark-color);
   text-transform: uppercase;
   display: block;
   margin-bottom: .4rem;
@@ -106,7 +106,7 @@ h2.tate, .tate {
 
 /* ボタン */
 .btn {
-  --btn-bg: var(--primary-color);
+  --btn-bg: var(--primary-dark-color);
   --btn-fg: var(--primary-inverse-color);
   display: inline-flex;
   align-items: center;
@@ -125,14 +125,14 @@ h2.tate, .tate {
 .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-1); filter: none; }
 .btn:focus-visible { outline: 3px solid var(--primary-color); outline-offset: 3px; }
 .btn i { font-size: .95em; }
-.btn--primary { --btn-bg: var(--primary-color); }
-.btn--primary:hover { background: var(--primary-dark-color); }
+.btn--primary { --btn-bg: var(--primary-dark-color); }
+.btn--primary:hover { background: #2f5474; }
 .btn--accent  { --btn-bg: var(--accent-color); }
 .btn--ghost {
-  --btn-bg: transparent; --btn-fg: var(--primary-color);
-  border-color: var(--primary-color);
+  --btn-bg: transparent; --btn-fg: var(--primary-dark-color);
+  border-color: var(--primary-dark-color);
 }
-.btn--ghost:hover { background: var(--primary-color); color: #fff; }
+.btn--ghost:hover { background: var(--primary-dark-color); color: #fff; }
 
 /* ---------- ヘッダー / ナビ（5章）---------- */
 header {
@@ -169,7 +169,7 @@ section[id], .cta-band[id] { scroll-margin-top: 110px; }
   height: 1px; background: var(--primary-color);
   transform: scaleX(0); transform-origin: left; transition: transform var(--dur) var(--ease);
 }
-.nav-menu a:hover { filter: none; color: var(--primary-color); }
+.nav-menu a:hover { filter: none; color: var(--primary-dark-color); }
 .nav-menu a:hover::after { transform: scaleX(1); }
 
 /* ドロップダウン（PC hover / モバイル click） */
@@ -572,7 +572,7 @@ body.menu-open #nav-scrim { opacity: 1; visibility: visible; }
 .ticket__meta {
   display: block; margin-top: 1.2rem; padding-top: .7rem;
   border-top: 1px dashed #d8d0b6;
-  font-family: var(--accent-font); font-size: .72rem; letter-spacing: .06em; color: #8b939c;
+  font-family: var(--accent-font); font-size: .72rem; letter-spacing: .06em; color: #626b75;
 }
 
 /* ---------- フッター（§7-10）---------- */
@@ -629,19 +629,22 @@ footer {
 @media (max-width: 900px) {
   .burger { display: inline-flex; }
   .nav-menu {
-    position: fixed; top: 0; right: -200px; z-index: 55;
+    position: fixed; top: 0; right: 0; z-index: 55;
     width: 50%; height: 100vh; padding: 6rem 2rem 2rem;
-    background: var(--primary-color); overflow-y: auto;
-    transform: translateX(100%); transition: transform .2s var(--ease);
+    background: var(--primary-dark-color); overflow-y: auto;
+    /* 閉じている間も画面内に置いたまま clip-path で隠す。画面外へ逃がすと Android Chrome で
+       ページ幅が広がり、ハンバーガーが画面外へ出て動画カードも4枚表示になる。 */
+    clip-path: inset(0 0 0 100%); visibility: hidden;
+    transition: clip-path .2s var(--ease), visibility .2s;
   }
-  body.menu-open .nav-menu { transform: translateX(0); animation: nav-in .2s var(--ease); }
+  body.menu-open .nav-menu { clip-path: inset(0); visibility: visible; }
   /* header は sticky+backdrop-filter で独自スタッキングコンテキストを作るため、
      中のドロワー(.nav-menu z:55)は header 自身の z:40 に閉じ込められ、overlay(z:45)に負ける。
      メニュー展開中は header 全体を overlay より上げ、ドロワーのリンクをタップ可能にする。 */
   body.menu-open header { z-index: 56; }
-  @keyframes nav-in { from { right: -200px; } to { right: 0; } }
   .nav-menu ul { flex-direction: column; align-items: stretch; gap: 0; }
-  .nav-menu a { color: #fff; padding: 1.4rem .3rem .4rem; border-bottom: 1px solid rgba(255,255,255,.18); line-height: 1.3; }
+  /* display:block が無いと上下の余白が隣の行に重なり、1つ下の項目が反応してしまう */
+  .nav-menu a { display: block; color: #fff; padding: 1.4rem .3rem .4rem; border-bottom: 1px solid rgba(255,255,255,.18); line-height: 1.3; }
   .nav-menu a::after { display: none; }
   .nav-menu a:hover { color: #fff; }
   .nav-menu .sub {
@@ -809,7 +812,7 @@ footer {
 .gate.is-visible { visibility: visible; }
 .gate__leaf { background: #12212e; transform: scaleX(0); transform-origin: left; }
 .gate__leaf--r { transform-origin: right; }
-.gate.is-closing .gate__leaf { animation: gateClose .34s var(--ease) forwards; }
+.gate.is-closing .gate__leaf { animation: gateClose .17s var(--ease) forwards; }
 .gate.is-opening .gate__leaf { animation: gateOpen 1.15s var(--ease) forwards; }
 @keyframes gateClose { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes gateOpen  {
@@ -821,8 +824,12 @@ footer {
   position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
   color: #eef4f8; opacity: 0;
 }
-.gate.is-closing .gate__sign { animation: gateSign .34s var(--ease) forwards; }
+.gate.is-closing .gate__sign { animation: gateSign .17s var(--ease) forwards; }
 .gate.is-opening .gate__sign { animation: gateSignOut 1.15s var(--ease) forwards; }
+/* 2ページ目から：閉じて見せる間をなくし、すぐ開く */
+.gate.is-quick.is-opening .gate__leaf { animation: gateQuick .3s var(--ease) forwards; }
+.gate.is-quick.is-opening .gate__sign { animation: gateSign .3s var(--ease) reverse forwards; }
+@keyframes gateQuick { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @keyframes gateSign    { from { opacity: 0; } to { opacity: 1; } }
 @keyframes gateSignOut {
   0%   { opacity: 1; }
@@ -835,4 +842,27 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .flap-cell.is-flip { animation: none; }
   .gate { display: none; }
+}
+
+/* ---------- 記録の数字（トップ）---------- */
+.numbers { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--bg-border-color); }
+.num { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.4rem .6rem 1.3rem; color: inherit; border-left: 1px solid var(--bg-border-color); transition: background var(--dur) var(--ease); }
+.num:first-child { border-left: 0; }
+.num:hover { filter: none; background: var(--light-color); }
+.num__name { font-weight: 500; line-height: 1.5; }
+.num__main { color: var(--primary-dark-color); line-height: 1.2; margin: .35rem 0; }
+.num__value { font-family: var(--accent-font); font-variant-numeric: lining-nums; font-weight: 600; font-size: clamp(2.3rem, 4.4vw, 3.8rem); }
+.num__unit { font-size: .95rem; margin-left: .25em; }
+.num__sub { color: var(--muted-color); font-size: .85rem; line-height: 1.5; }
+.num-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2rem; margin-top: 1.2rem; }
+.num-links a { color: var(--primary-dark-color); text-decoration: underline; text-underline-offset: .3em; padding: .3rem; }
+@media (max-width: 800px) {
+  .numbers { grid-template-columns: 1fr 1fr; }
+  .num:nth-child(odd) { border-left: 0; }
+  .num:nth-child(n+3) { border-top: 1px solid var(--bg-border-color); }
+}
+
+/* 右端の路線図がカードや文字に重ならないよう、トップだけ左右を少し空ける */
+@media (min-width: 1001px) {
+  .has-routemap .wrap { width: min(calc(100% - 150px), var(--content-max)); }
 }

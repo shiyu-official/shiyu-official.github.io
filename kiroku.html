@@ -40,6 +40,18 @@
     color:var(--primary-color); border:1px solid var(--primary-color); border-radius:999px; padding:.3em 1.2em; margin-bottom:.8rem; }
   .placeholder p { color:var(--muted-color); }
 
+  /* ---- ページ内メニュー（スクロールしても上に残る）---- */
+  .k-nav { position:sticky; top:76px; z-index:30; display:flex; justify-content:center; gap:clamp(.2rem,2vw,1.6rem);
+    background:rgba(255,255,255,.95); border-block:1px solid var(--bg-border-color); }
+  .k-nav a { padding:.55rem clamp(.5rem,1.6vw,1rem); line-height:1.6; white-space:nowrap; border-bottom:3px solid transparent; }
+  .k-nav a:hover { filter:none; color:var(--primary-dark-color); }
+  .k-nav a.is-active { color:var(--accent-color); border-bottom-color:var(--accent-color); }
+  #content > section[id] { scroll-margin-top:125px; }
+  /* 長い一覧は途中までにして、続きはボタンで開く */
+  .is-folded > :nth-child(n+13) { display:none; }
+  #spots-cats.is-folded > :nth-child(n+7) { display:none; }
+  .k-more { display:block; margin:1.4rem auto 0; }
+
   /* ---- 共通ヘッドライン（大きな達成数字）---- */
   .k-headline { text-align:center; margin: 0 auto clamp(1.4rem,3vw,2.2rem); }
   .k-headline .pct { font-family:var(--accent-font); font-weight:600; color:var(--primary-dark-color);
@@ -177,7 +189,8 @@
           <div class="sub"><a href="index.html#latest">最新動画</a><a href="index.html#rail">旅行・交通</a><a href="index.html#taiko">太鼓の達人</a></div></li>
         <li><a href="index.html#category">カテゴリ</a></li>
         <li><a href="blog.html">ブログ</a></li>
-        <li><a href="kiroku.html" aria-current="page">旅の記録</a></li>
+        <li class="has-drawer"><a href="kiroku.html" aria-current="page">旅の記録 <i class="fa-solid fa-chevron-down" aria-hidden="true" style="font-size:.7em;"></i></a>
+          <div class="sub"><a href="kiroku.html">乗りつぶし・踏破</a><a href="travel.html">旅のアルバム</a><a href="ramen.html">ラーメン</a></div></li>
         <li><a href="index.html#links">チャンネル</a></li>
         <li><a href="contact.html">お問い合わせ</a></li>
       </ul>
@@ -195,6 +208,10 @@
         </div>
       </div>
     </section>
+
+    <nav class="k-nav" id="k-nav" aria-label="記録の種類">
+      <a href="#noritsubushi">鉄道</a><a href="#touha">市区町村</a><a href="#spots">名所</a><a href="#dormy">ドーミーイン</a>
+    </nav>
 
     <section id="noritsubushi" class="band band--light band--tight">
       <div class="wrap">
@@ -257,6 +274,7 @@
       <nav class="footer__map" aria-label="サイトマップ"><ul>
         <li><a href="index.html">ホーム</a></li><li><a href="index.html#rail">旅行・交通</a></li>
         <li><a href="index.html#taiko">太鼓の達人</a></li><li><a href="kiroku.html">旅の記録</a></li>
+        <li><a href="travel.html">旅のアルバム</a></li><li><a href="ramen.html">ラーメン</a></li>
         <li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li>
         <li><a href="privacy.html">プライバシーポリシー</a></li>
       </ul></nav>
@@ -302,6 +320,38 @@
   function getJSON(path){ return fetch(path,{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
   if (typeof fetch === "undefined") return;
 
+  /* 長い一覧をたたむ。残りの件数をボタンに出す */
+  function fold(id, keep, unit){
+    var list = document.getElementById(id), rest = list.children.length - keep;
+    if (rest < 3) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn--ghost k-more"; b.setAttribute("aria-controls", id);
+    function set(folded){
+      list.classList.toggle("is-folded", folded);
+      b.setAttribute("aria-expanded", folded ? "false" : "true");
+      b.textContent = folded ? "残り" + rest + unit + "を表示" : "たたむ";
+    }
+    b.addEventListener("click", function(){
+      var folded = !list.classList.contains("is-folded");
+      set(folded);
+      if (folded) list.closest("section").scrollIntoView();
+    });
+    set(true); list.after(b);
+  }
+  /* ページ内メニューの現在地。#dormy などで開いたときは、中身がそろってから位置を合わせ直す */
+  function settle(jobs){
+    Promise.all(jobs).then(function(){
+      var to = location.hash && document.getElementById(location.hash.slice(1));
+      if (to && to.closest("#content")) setTimeout(function(){ to.scrollIntoView(); }, 1100);
+    });
+    var links = [].slice.call(document.querySelectorAll("#k-nav a"));
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) links.forEach(function(a){ a.classList.toggle("is-active", a.hash === "#" + e.target.id); }); });
+    }, { rootMargin:"-35% 0px -60% 0px" });
+    links.forEach(function(a){ io.observe(document.querySelector(a.hash)); });
+  }
+
   /* ---- 鉄道 乗りつぶし（rail.json）---- */
   function railLineRows(lines){
     return lines.slice().sort(function(a,b){ return b.rate - a.rate || b.jousha - a.jousha; }).map(function(l){
@@ -335,7 +385,7 @@
     }).join("");
     return true;
   }
-  getJSON("data/rail.json").then(function(d){
+  var jobRail = getJSON("data/rail.json").then(function(d){
     var okJr = false, okPr = false;
     if (d && d.jr) okJr = renderRailBlock("jr-headline", "jr-list", d.jr.total, d.jr.companies);
     if (d && d.private) {
@@ -350,6 +400,7 @@
         if (noteEl) noteEl.textContent = "区分別の達成率です。";
       }
     }
+    if (okPr) fold("pr-list", 12, "社");
     if (okJr || okPr) { show("rail-body"); hide("rail-empty"); }
   }).catch(function(){});
 
@@ -363,7 +414,7 @@
   var REGION_ORDER = ["北海道","東北","関東","甲信越","北陸","東海","近畿","中国","四国","九州"];
   function regionIdx(r){ var i = REGION_ORDER.indexOf(r); return i < 0 ? 99 : i; }
 
-  Promise.all([
+  var jobDormy = Promise.all([
     getJSON("data/dormy_master.json").catch(function(){ return null; }),
     getJSON("data/dormy_visits.json").catch(function(){ return { visits: [] }; })
   ]).then(function(res){
@@ -439,7 +490,7 @@
   }).catch(function(){});
 
   /* ---- 市区町村踏破（visited_cities.json）---- */
-  getJSON("data/visited_cities.json").then(function(d){
+  var jobMuni = getJSON("data/visited_cities.json").then(function(d){
     var meta = d && d.meta, prefs = d && d.prefectures;
     if (!meta || !prefs || !(meta.visitedCount > 0)) return;
     var rate = (meta.coverageRate != null) ? meta.coverageRate : (meta.visitedCount / meta.totalMunicipalities * 100);
@@ -489,11 +540,12 @@
                '<div class="pref-detail" id="' + detailId + '" hidden>' + cityHTML + '</div>' +
              '</div>';
     }).join("");
+    fold("muni-pref", 12, "都道府県");
     show("muni-body"); hide("muni-empty");
   }).catch(function(){});
 
   /* ---- 名所制覇（spot_visits.json ＋ 手動補正 spot_overrides.json）---- */
-  Promise.all([
+  var jobSpots = Promise.all([
     getJSON("data/spot_visits.json"),
     getJSON("data/spot_overrides.json").catch(function(){ return {}; })   // 無くてもOK
   ]).then(function(res){
@@ -563,8 +615,11 @@
                '<div class="spot-chips">' + chips + '</div>' +
              '</div>';
     }).join("");
+    fold("spots-cats", 6, "種");
     show("spots-body"); hide("spots-empty");
   }).catch(function(){});
+
+  settle([jobRail, jobMuni, jobSpots, jobDormy]);
 
   /* ---- 開閉トグル（都道府県→市区町村 / 会社→路線内訳）---- */
   document.addEventListener("click", function(ev){

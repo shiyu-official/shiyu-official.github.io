@@ -7,7 +7,8 @@
   1. 各YouTubeチャンネルのRSSから最新動画を取得
   2. index.html の AUTO:LATEST 区間を「最新動画カルーセル」に更新
   3. AUTO:RAIL / AUTO:TAIKO の代表動画タイトルを oEmbed で更新
-  4. 新着動画・新規ブログ記事を検知し、定型文で AUTO:NEWS 区間に追記
+  4. 新着動画・新規ブログ記事・旅の記録の更新を検知し、定型文で AUTO:NEWS 区間に追記
+     （動画ばかりにならないよう、動画は news_video_max 件まで）
   5. 状態（既知ID・お知らせ履歴）を data/last_seen.json に保存
 
 初回実行では既存の動画を一括で「新着」通知しないよう、IDのシードのみ行います。
@@ -20,7 +21,7 @@ import sys
 import html
 import urllib.request
 import urllib.parse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -177,6 +178,43 @@ def replace_region(html_text, name, inner):
     return pat.sub(lambda m: m.group(1) + "\n" + inner + "        " + m.group(3), html_text)
 
 
+# ---------- 旅の記録の更新検知 ----------
+def record_events(records, templates, today):
+    """
+    data/ の記録が前回から増えていれば、お知らせにする。records は前回の状態（この関数が書き換える）。
+    宿泊と市区町村は、はじめて数えるときは黙って覚えるだけにする（昔の分を新着として出さないため）。
+    """
+    def ids(name, key, field="id"):
+        return [str(x.get(field)) for x in (load_json(os.path.join(DATA, name), {}) or {}).get(key, [])]
+
+    found = []
+    trips = [t for t in (load_json(os.path.join(DATA, "travel.json"), {}) or {}).get("trips", []) if t.get("title")]
+    now = {"ramen": ids("ramen.json", "items"), "travel": [str(t["id"]) for t in trips], "dormy": ids("dormy_visits.json", "visits"),
+           "muni": (load_json(os.path.join(DATA, "visited_cities.json"), {}) or {}).get("meta", {}).get("visitedCount", 0)}
+    names = {str(t["id"]): t["title"] for t in trips}
+    names.update({str(v.get("id")): v.get("name", "") for v in (load_json(os.path.join(DATA, "dormy_visits.json"), {}) or {}).get("visits", [])})
+    for key in ("travel", "ramen", "dormy"):
+        old = records.get(key)
+        new = [i for i in now[key] if i not in (old or [])]
+        if new and (old is not None or key != "dormy"):
+            title = "」「".join(names.get(i, "") for i in new[:3]) + ("」ほか" if len(new) > 3 else "」")
+            found.append(templates[key].format(count=len(new), titles="「" + title))
+    if records.get("muni") is not None and now["muni"] > records["muni"]:
+        found.append(templates["muni"].format(count=now["muni"] - records["muni"], total=now["muni"]))
+    records.update(now)
+    return [{"date": today.strftime("%Y.%m.%d"), "tag": "旅の記録", "new": True, "text": t, "dt": today} for t in found]
+
+
+def choose_news(history, limit, videos):
+    """新しい順に limit 件。動画は videos 件までにして、ブログや記録が埋もれないようにする。"""
+    out, n = [], 0
+    for x in sorted(history, key=lambda x: x["date"], reverse=True):
+        n += x["tag"] == "新着動画"
+        if x["tag"] != "新着動画" or n <= videos:
+            out.append(x)
+    return out[:limit]
+
+
 # ---------- メイン ----------
 def main():
     cfg = load_json(os.path.join(DATA, "videos.json"))
@@ -244,22 +282,22 @@ def main():
             cards += rep_card_html(item, title)
         page = replace_region(page, region, '        <div class="cards">\n' + cards + '        </div>\n')
 
+    # --- 旅の記録の更新検知 ---
+    today = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=9)))     # 日本時間
+    if not first_run:
+        new_events += record_events(state.setdefault("records", {}), cfg["news_templates"], today)
+
     # --- ブログ新着検知 ---
     known_blog = set(state.get("blog", []))
     for post in blog.get("posts", []):
         pid = str(post.get("id"))
         if pid and pid not in known_blog:
             if not first_run:
-                pd = post.get("date", "")
-                try:
-                    dt = parse_dt(pd + "T00:00:00+00:00") if re.match(r"^\d{4}-\d{2}-\d{2}$", pd) else datetime.now(timezone.utc)
-                except Exception:
-                    dt = datetime.now(timezone.utc)
-                new_events.append({
-                    "date": pd.replace("-", ".") if pd else fmt_date(dt),
+                new_events.append({              # 日付は記事の日付ではなく、載せた日
+                    "date": today.strftime("%Y.%m.%d"),
                     "tag": "ブログ", "new": True,
                     "text": cfg["news_templates"]["blog"].format(title=post.get("title", "")),
-                    "dt": dt,
+                    "dt": today,
                 })
     state["blog"] = [str(p.get("id")) for p in blog.get("posts", [])] or list(known_blog)
 
@@ -268,10 +306,10 @@ def main():
         new_events.sort(key=lambda x: x.get("dt", datetime.now(timezone.utc)), reverse=True)
         merged = [{k: e[k] for k in ("date", "tag", "new", "text")} for e in new_events] + state.get("news", [])
         # 直近の「新着」ラベルは最新のみ強調、古いものは通常タグに落ち着かせる
-        state["news"] = merged[: cfg.get("news_max", 5)]
+        state["news"] = merged[:30]          # 表示する件数より多めに覚えておく
 
     # AUTO:NEWS 区間は常に state["news"] から描画（空なら空に）
-    news_inner = "".join(news_item_html(n) for n in state.get("news", []))
+    news_inner = "".join(news_item_html(n) for n in choose_news(state.get("news", []), cfg.get("news_max", 5), cfg.get("news_video_max", 2)))
     page = replace_region(page, "NEWS", news_inner if news_inner else "")
 
     state["initialized"] = True

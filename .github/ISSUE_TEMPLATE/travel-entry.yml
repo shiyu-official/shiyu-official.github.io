@@ -1,0 +1,36 @@
+name: 旅の写真を追加
+description: 旅のアルバムに写真を足します（スマホからでOK）
+title: "[travel] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **撮影場所に注意**：サイトに載る写真からは位置情報を消しますが、ここに添付した元の写真は、だれでも見られる場所に残ります。
+        iPhone は写真を選ぶ画面の「オプション」で「位置情報」をオフにしてから添付してください。
+  - type: input
+    id: title
+    attributes:
+      label: 旅の題名
+      description: "サイトにある旅と同じ題名なら、その旅に写真を足します。新しい題名なら、新しい旅を作ります。"
+      placeholder: "山口（萩）"
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: 日付
+      description: "空欄なら今日になります"
+      placeholder: "2026-01-31"
+  - type: input
+    id: excerpt
+    attributes:
+      label: ひとこと
+      description: "旅の一覧に出る短い説明（空欄でもOK）"
+      placeholder: "美祢線・秋芳洞・松下村塾"
+  - type: textarea
+    id: photo
+    attributes:
+      label: 写真
+      description: "この枠をタップして写真を添付（複数枚でもOK）。写真のすぐ下の行に文字を書くと、その写真の説明になります。"
+    validations:
+      required: true

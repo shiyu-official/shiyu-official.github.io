@@ -20,7 +20,7 @@
   --accent-color: #c93911;          /* 朱色（アクセント） */
   --accent-inverse-color: #fff;     /* アクセント背景上の文字 */
 
-  --muted-color: #6a7683;   /* 補助テキスト（キャプション・日付） */
+  --muted-color: #5c6874;   /* 補助テキスト（キャプション・日付） */
 
   /* ---- 3.2 タイポグラフィ ---- */
   --base-font: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;

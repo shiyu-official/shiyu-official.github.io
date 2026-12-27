@@ -12,16 +12,14 @@
   gtag('config', 'G-CRY661TJ9H');
 </script>
 
-<!-- ▼▼▼ ここを記事ごとに編集 ▼▼▼ -->
-<title>【記事タイトル】｜-志遊- shiyu's station</title>
-<meta name="description" content="【記事の要約（80〜120字目安）】">
-<link rel="canonical" href="https://shiyu-official.github.io/blog/【スラッグ】.html">
-<meta property="og:title" content="【記事タイトル】">
-<meta property="og:description" content="【記事の要約】">
-<meta property="og:url" content="https://shiyu-official.github.io/blog/【スラッグ】.html">
-<meta property="og:image" content="https://shiyu-official.github.io/images/blog/【アイキャッチ】.jpg">
-<!-- ▲▲▲ ここまで（本文は下部の #post-body に）▲▲▲ -->
-
+<!-- このページは「サイト更新」ツールが原稿から作ります。直すときは原稿を直して作り直してください -->
+<title>{{TITLE}}｜-志遊- shiyu's station</title>
+<meta name="description" content="{{EXCERPT}}">
+<link rel="canonical" href="https://shiyu-official.github.io/blog/{{SLUG}}.html">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{EXCERPT}}">
+<meta property="og:url" content="https://shiyu-official.github.io/blog/{{SLUG}}.html">
+<meta property="og:image" content="{{OGP}}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="-志遊- shiyu's station">
 <meta property="og:locale" content="ja_JP">
@@ -39,8 +37,7 @@
 <link rel="stylesheet" href="/css/blog-article.css">
 </head>
 
-<!-- data-post-id は data/blog.json の id と一致させる（前後ナビに使用）-->
-<body data-post-id="【スラッグ】">
+<body data-post-id="{{SLUG}}">
 <div id="site">
   <a class="skip" href="#content">本文へスキップ</a>
 
@@ -53,7 +50,8 @@
           <div class="sub"><a href="/index.html#latest">最新動画</a><a href="/index.html#rail">旅行・交通</a><a href="/index.html#taiko">太鼓の達人</a></div></li>
         <li><a href="/index.html#category">カテゴリ</a></li>
         <li><a href="/blog.html" aria-current="page">ブログ</a></li>
-        <li><a href="/kiroku.html">旅の記録</a></li>
+        <li class="has-drawer"><a href="/kiroku.html">旅の記録 <i class="fa-solid fa-chevron-down" aria-hidden="true" style="font-size:.7em;"></i></a>
+          <div class="sub"><a href="/kiroku.html">乗りつぶし・踏破</a><a href="/travel.html">旅のアルバム</a><a href="/ramen.html">ラーメン</a></div></li>
         <li><a href="/index.html#links">チャンネル</a></li>
         <li><a href="/contact.html">お問い合わせ</a></li>
       </ul>
@@ -65,53 +63,23 @@
     <article class="band">
       <div class="wrap">
 
-        <!-- 記事ヘッダー -->
-        <header class="post-head reveal">
+        <div class="post-head">
           <span class="kicker">Blog</span>
-          <!-- ▼記事ごとに編集 -->
-          <h1 class="post-title">【記事タイトル】</h1>
-          <p class="post-meta"><time datetime="2026-00-00">2026.00.00</time> ・ <span class="cat">【カテゴリ名（任意）】</span></p>
-          <!-- アイキャッチ（不要なら figure ごと削除） -->
-          <figure class="post-hero"><img src="/images/blog/【アイキャッチ】.jpg" alt="【アイキャッチの説明】"></figure>
-        </header>
+          <h1 class="post-title">{{TITLE}}</h1>
+          <p class="post-meta"><time datetime="{{DATE}}">{{DATE_DOT}}</time>{{CATEGORY}}</p>
+          {{HERO}}
+        </div>
 
         <div class="post-layout">
           <!-- 目次（中身はJSが自動生成。見出しが無ければ自動で非表示）-->
-          <aside class="post-toc-wrap reveal">
+          <aside class="post-toc-wrap">
             <div class="post-toc-title">目次</div>
             <nav class="post-toc" id="post-toc" aria-label="目次"></nav>
           </aside>
 
-          <!-- ▼▼▼ 本文：ここに書く（h2/h3・p・figure/img・ul/ol・blockquote など）▼▼▼ -->
           <div class="post" id="post-body">
-
-            <p class="lead-text">【リード文：記事の導入。1〜2文でこの記事の要点を。】</p>
-
-            <h2>【見出し2（章）】</h2>
-            <p>【本文。段落ごとに &lt;p&gt; で。】</p>
-
-            <figure>
-              <img src="/images/blog/【画像1】.jpg" alt="【画像の説明】">
-              <figcaption>【キャプション（任意）】</figcaption>
-            </figure>
-
-            <h3>【見出し3（節）】</h3>
-            <p>【本文】</p>
-
-            <blockquote><p>【引用や強調したい一言】</p></blockquote>
-
-            <h2>【見出し2（章）】</h2>
-            <p>【本文】</p>
-
-            <!-- 画像を2枚並べたい場合の例（任意）
-            <div class="img-row">
-              <img src="/images/blog/xxx.jpg" alt="">
-              <img src="/images/blog/yyy.jpg" alt="">
-            </div>
-            -->
-
+{{BODY}}
           </div>
-          <!-- ▲▲▲ 本文ここまで ▲▲▲ -->
         </div>
 
         <div class="wrap" style="max-width:760px;margin-inline:auto;padding:0;">
@@ -142,6 +110,7 @@
       <nav class="footer__map" aria-label="サイトマップ"><ul>
         <li><a href="/index.html">ホーム</a></li><li><a href="/index.html#rail">旅行・交通</a></li>
         <li><a href="/index.html#taiko">太鼓の達人</a></li><li><a href="/kiroku.html">旅の記録</a></li>
+        <li><a href="/travel.html">旅のアルバム</a></li><li><a href="/ramen.html">ラーメン</a></li>
         <li><a href="/blog.html">ブログ</a></li><li><a href="/contact.html">お問い合わせ</a></li>
         <li><a href="/privacy.html">プライバシーポリシー</a></li>
       </ul></nav>

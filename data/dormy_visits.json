@@ -13,86 +13,184 @@
   {
    "id": "d64b1e0a2",
    "name": "ドーミーイン本八戸",
-   "firstVisit": "2025-07-21",
+   "firstVisit": "2025-07-20",
    "nights": 1,
    "photo": "images/dormy/d64b1e0a2.webp"
   },
   {
    "id": "d0dec7890",
    "name": "ドーミーイン津",
-   "firstVisit": "2025-08-11",
+   "firstVisit": "2025-08-10",
    "nights": 1,
    "photo": "images/dormy/d0dec7890.webp"
   },
   {
    "id": "db36edafc",
    "name": "ドーミーイン東京八丁堀",
-   "firstVisit": "2025-09-24",
+   "firstVisit": "2025-09-23",
    "nights": 1,
    "photo": "images/dormy/db36edafc.webp"
   },
   {
    "id": "d32aad758",
    "name": "ラビスタ富良野ヒルズ",
-   "firstVisit": "2025-11-09",
+   "firstVisit": "2025-11-08",
    "nights": 1,
    "photo": "images/dormy/d32aad758.webp"
   },
   {
    "id": "d65f5b9c9",
    "name": "ドーミーインPREMIUM和歌山",
-   "firstVisit": "2025-11-24",
+   "firstVisit": "2025-11-23",
    "nights": 1,
    "photo": "images/dormy/d65f5b9c9.webp"
   },
   {
    "id": "dfdb280be",
    "name": "深山桜庵 別館 湯めぐりの宿 平湯館",
-   "firstVisit": "2025-12-07",
+   "firstVisit": "2025-12-06",
    "nights": 1,
    "photo": "images/dormy/dfdb280be.webp"
   },
   {
    "id": "d62871625",
    "name": "ドーミーイン稚内",
-   "firstVisit": "2026-01-02",
+   "firstVisit": "2026-01-01",
    "nights": 1,
    "photo": "images/dormy/d62871625.webp"
   },
   {
    "id": "d0f8832d2",
    "name": "御宿 野乃奈良",
-   "firstVisit": "2026-01-18",
+   "firstVisit": "2026-01-17",
    "nights": 1,
    "photo": "images/dormy/d0f8832d2.webp"
   },
   {
    "id": "dc00c866c",
    "name": "ドーミーインPREMIUM大阪北浜",
-   "firstVisit": "2026-02-08",
+   "firstVisit": "2026-02-07",
    "nights": 1,
    "photo": "images/dormy/dc00c866c.webp"
   },
   {
    "id": "dd541b87f",
    "name": "ドーミーインEXPRESS三河安城",
-   "firstVisit": "2026-02-15",
+   "firstVisit": "2026-02-14",
    "nights": 1,
    "photo": "images/dormy/dd541b87f.webp"
   },
   {
    "id": "dc9ed1be8",
    "name": "飛騨花里の湯 高山桜庵",
-   "firstVisit": "2026-03-08",
+   "firstVisit": "2026-03-07",
    "nights": 1,
    "photo": "images/dormy/dc9ed1be8.webp"
   },
   {
    "id": "d73eb01bd",
    "name": "ドーミーイン旭川",
-   "firstVisit": "2026-03-08",
+   "firstVisit": "2026-03-20",
    "nights": 1,
    "photo": "images/dormy/d73eb01bd.webp"
+  },
+  {
+   "id": "d9c7cf60e",
+   "name": "ドーミーイン北見",
+   "firstVisit": "2026-04-11",
+   "nights": 1,
+   "photo": "images/dormy/d9c7cf60e.webp"
+  },
+  {
+   "id": "d94fa212a",
+   "name": "ドーミーイン前橋",
+   "firstVisit": "2026-04-18",
+   "nights": 1,
+   "photo": "images/dormy/d94fa212a.webp"
+  },
+  {
+   "id": "d42abb7a7",
+   "name": "ドーミーイン川崎",
+   "firstVisit": "2026-05-08",
+   "nights": 1,
+   "photo": "images/dormy/d42abb7a7.webp"
+  },
+  {
+   "id": "dd5ffc685",
+   "name": "御宿 野乃境港",
+   "firstVisit": "2026-05-30",
+   "nights": 1,
+   "photo": "images/dormy/dd5ffc685.webp"
+  },
+  {
+   "id": "da7658e65",
+   "name": "ドーミーイン金沢",
+   "firstVisit": "2026-06-13",
+   "nights": 1,
+   "photo": "images/dormy/da7658e65.webp"
+  },
+  {
+   "id": "dfc7e5ad4",
+   "name": "御宿 野乃浅草",
+   "firstVisit": "2026-06-21",
+   "nights": 1,
+   "photo": "images/dormy/dfc7e5ad4.webp"
+  },
+  {
+   "id": "d1bd20b48",
+   "name": "ドーミーイン水戸",
+   "firstVisit": "2026-06-27",
+   "nights": 1,
+   "photo": "images/dormy/d1bd20b48.webp"
+  },
+  {
+   "id": "d886a4a5b",
+   "name": "ドーミーインPREMIUMなんばANNEX",
+   "firstVisit": "2026-07-11",
+   "nights": 1,
+   "photo": "images/dormy/d886a4a5b.webp"
+  },
+  {
+   "id": "d89dfdf67",
+   "name": "ドーミーイン甲府",
+   "firstVisit": "2026-07-17",
+   "nights": 1,
+   "photo": "images/dormy/d89dfdf67.webp"
+  },
+  {
+   "id": "de083c85a",
+   "name": "ドーミーインEXPRESS豊橋",
+   "firstVisit": "2026-07-19",
+   "nights": 1,
+   "photo": "images/dormy/de083c85a.webp"
+  },
+  {
+   "id": "d561883f3",
+   "name": "ドーミーイン出雲",
+   "firstVisit": "2026-07-20",
+   "nights": 1,
+   "photo": "images/dormy/d561883f3.webp"
+  },
+  {
+   "id": "dd506d8dc",
+   "name": "ドーミーイン小松",
+   "firstVisit": "2026-08-01",
+   "nights": 1,
+   "photo": "images/dormy/dd506d8dc.webp"
+  },
+  {
+   "id": "dfc17323d",
+   "name": "ドーミーイン池袋",
+   "firstVisit": "2026-08-16",
+   "nights": 1,
+   "photo": "images/dormy/dfc17323d.webp"
+  },
+  {
+   "id": "d152c9ca6",
+   "name": "ドーミーイン弘前",
+   "firstVisit": "2026-08-29",
+   "nights": 1,
+   "photo": "images/dormy/d152c9ca6.webp"
   }
  ]
 }

@@ -194,14 +194,14 @@ jQuery 3.6.0（main.js用。inview_set は非依存）。
   タイルの `margin-left` の重なり量（-7px）を増減。全幅をやめる時は
   `width/margin-left` の 100vw 指定を外す。
 - 代表動画を差し替え → `data/videos.json` の representative（url）。
-- ブログ公開 → `data/blog.json` の posts に追記（id,title,url,date[,thumb,excerpt]）。
+- ブログ公開 → 「サイト更新」の「ブログ」の画面（11章）。
 - 旅の記録 → `data/kiroku.json`（lines/municipalities/dormy）。空欄は準備中表示。
 - お知らせの定型文 → `data/videos.json` の news_templates。
 
 ---
 
 ## 7. デプロイ
-1. リポジトリ直下に一式を展開（index.html がルート）。
+1. GitHub Desktop で Clone したフォルダ（このフォルダ）の内容を Commit → Push する（index.html がルート）。
 2. Settings → Actions → Workflow permissions を **Read and write**。
 3. Settings → Pages で公開ブランチ指定。
 4. Actions → Update videos & news → Run workflow を一度実行（初回はIDシード）。
@@ -214,7 +214,6 @@ jQuery 3.6.0（main.js用。inview_set は非依存）。
 - ~~市区町村踏破・名所制覇~~ ＝**実装済**（下記「旅の記録データ源」参照）。
 - ~~鉄道乗りつぶし~~ ＝**実装済**（下記「旅の記録データ源」参照。達成率：JR全線91.2%・私鉄全線39.3%）。
 - ~~ドーミーイン踏破~~ ＝**実装済**（下記「ドーミーイン踏破」参照。マスター＋訪問の二層＋Issue投稿運用）。訪問は今後スマホから追加。
-- ブログ初回記事（blog.json）。
 - map1.webp の使い道（未使用）。市区町村は「地図なし・ランキング表示」で確定したため地図用途では不使用。
 - カテゴリの見せ方の別案（3.4のメモ）採用可否。
 
@@ -257,28 +256,18 @@ jQuery 3.6.0（main.js用。inview_set は非依存）。
 
 ---
 
-## 11. ブログ記事の作成フロー（HTML＋自動目次/シェア/前後ナビ）
-記事は1記事＝1つのHTMLファイル（`/blog/<スラッグ>.html`）。共通の見た目・目次・
-シェア・前後ナビは共通CSS/JSが担うので、**手で書くのはメタ情報と本文だけ**。
+## 11. ブログ・旅のアルバム・ラーメン
+どれも、このフォルダの隣にある `assets create/サイト更新.bat` から更新する。使い方は `assets create/photo/README.md`。
+`assets create` は公開しないものの置き場で、リポジトリには入れない。
 
-手順：
-1. `blog/template.html` を複製し `blog/<スラッグ>.html` にする。
-2. `<head>` の【…】プレースホルダ（タイトル・要約・canonical・OGP画像）を埋める。
-3. `<body data-post-id="<スラッグ>">` を記事のIDに（`data/blog.json` の id と一致）。
-4. `.post-head` のタイトル・日付（`<time datetime>` も）・アイキャッチを設定。
-   アイキャッチ不要なら `figure.post-hero` ごと削除。
-5. `#post-body` に本文を書く：`<h2>`（章）`<h3>`（節）`<p>`、
-   `<figure><img><figcaption>`、`<ul>/<ol>`、`<blockquote>` など。
-   画像は `/images/blog/` に置き、`/images/blog/xxx.jpg` で参照。
-   2枚並べは `<div class="img-row">…</div>`。
-6. `data/blog.json` の `posts` **先頭**（新しい順）に1件追記：
-   `{ "id","title","url":"/blog/<スラッグ>.html","date","thumb","excerpt" }`
-7. 完了。**目次**は本文の h2/h3 から自動生成、**前後ナビ**は blog.json の並び順から
-   自動生成、**シェア**（X/LINE/Facebook/コピー）は自動配線される。
-
-Claude運用（推奨）：ユーザーが本文テキストと差し込み画像を渡す → Claudeが
-`template.html` に流し込んで `blog/<スラッグ>.html` を生成＋`blog.json` に追記 →
-`/images/blog/` に画像を配置 → リポジトリへ。
-
-関連ファイル：`blog/template.html`（雛形）／`css/blog-article.css`／
-`js/blog-article.js`／`data/blog.json`。
+- **ブログ**：原稿 `assets create/blog/原稿/<記事の名前>.txt` と雛形 `blog/template.html` から、
+  `blog/<記事の名前>.html`・`data/blog.json`・`sitemap.xml` を作る（`assets create/photo/site_pages.py`）。
+  作られた HTML は直接直さず、原稿を直して作り直す。雛形の `{{TITLE}}` などは消さない。
+  目次・シェア・前後の記事は `js/blog-article.js` が作る。
+- **旅のアルバム**：`travel.html`（1件は `?id=`）＋ `data/travel.json`。
+- **ラーメン**：`ramen.html` ＋ `data/ramen.json`。どちらも描画は `js/album.js`、見た目は `css/album.css`。
+- **スマホからの登録**：Issue フォーム `ramen-entry.yml`・`travel-entry.yml` →
+  `.github/workflows/photo-entry.yml` → `scripts/build_photo_entry.py`。
+- **トップの記録の数字**：`js/stats.js` が旅の記録と同じ `data/` から数える。
+- **お知らせ**：動画のほか、ブログ・旅・ラーメン・ドーミーイン・市区町村が増えると追記する。
+  表示は最大 `news_max` 件、うち動画は `news_video_max` 件まで。
