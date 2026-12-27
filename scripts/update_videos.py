@@ -308,6 +308,11 @@ def main():
         # 直近の「新着」ラベルは最新のみ強調、古いものは通常タグに落ち着かせる
         state["news"] = merged[:30]          # 表示する件数より多めに覚えておく
 
+    # 表記を変えたとき、すでに出したお知らせも新しい表記にそろえる
+    for item in state["news"]:
+        for old, new in cfg.get("news_rename", {}).items():
+            item["text"] = item["text"].replace(old, new)
+
     # AUTO:NEWS 区間は常に state["news"] から描画（空なら空に）
     news_inner = "".join(news_item_html(n) for n in choose_news(state.get("news", []), cfg.get("news_max", 5), cfg.get("news_video_max", 2)))
     page = replace_region(page, "NEWS", news_inner if news_inner else "")

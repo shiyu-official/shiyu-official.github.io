@@ -41,7 +41,7 @@ shiyu-official.github.io/
 │   ├── rail.json         鉄道乗りつぶし（build_rail.py が生成）
 │   ├── rail_jr_raw.txt   JR画面コピー（貼り替えて更新）
 │   ├── rail_pr_raw.txt   私鉄等画面コピー（貼り替えて更新）
-│   ├── visited_cities.json  市区町村踏破（別ツール生成JSONを差し替え）
+│   ├── visited_cities.json  市区町村踏破（「サイト更新」の「踏破データを取り込む」で更新）
 │   ├── spot_visits.json  名所制覇（別ツール生成JSONを差し替え）
 │   └── last_seen.json    自動更新の状態（手動編集しない）
 ├── scripts/update_videos.py   自動更新スクリプト（標準ライブラリのみ）
@@ -218,7 +218,7 @@ jQuery 3.6.0（main.js用。inview_set は非依存）。
 - カテゴリの見せ方の別案（3.4のメモ）採用可否。
 
 ### 旅の記録データ源（kiroku.html）
-市区町村踏破と名所制覇は、しゆさんの別ツール（踏破可視化マップ）が生成するJSONをそのまま読んで描画する。**更新方法＝該当JSONを差し替えてコミットするだけ**（サイト側の編集不要）。
+市区町村踏破と名所制覇は、しゆさんの別ツール（踏破可視化マップ）が生成するJSONをそのまま読んで描画する。**更新方法＝「サイト更新」の「踏破データを取り込む」を押す**（サイト側の編集不要）。手で差し替えない（公開しない項目を除く処理が入るため）。
 - `data/visited_cities.json`：市区町村踏破。meta（totalMunicipalities/visitedCount/coverageRate/dateRange）＋prefectures（47件 name/total/visited/rate）＋cities（JISコード別 name/prefCode…、政令市は「札幌市中央区」形式）。ヘッドライン＋完全踏破県＋**都道府県ランキング（横3列・幅で3→2→1列）**。**都道府県をクリックで、その県の訪問市区町村（政令市は市+区名）を展開**。
 - `data/spot_visits.json`：名所制覇。categories（三名泉・三景ほか）＋各spotのfirstVisit(null=未訪問)。ヘッドライン＋カテゴリ別カード＋訪問チップを描画。
 - 重い地図geometry（municipalities.topojson）・GPS軌跡（tracks.geojson）・運転経路（routes.json）は**プライバシー配慮で公開しない**（地図表示は不採用のため不要）。

@@ -12,7 +12,7 @@
 ## セクション別の現状（旅の記録 = kiroku.html）
 - **鉄道乗りつぶし**：`data/rail.json`（`scripts/build_rail.py` が生成）。JR=会社別／私鉄=乗車ある事業者の会社別バー、会社クリックで路線内訳。
   更新＝乗りつぶしオンラインのJR/私鉄画面を全選択コピー→ `data/rail_jr_raw.txt` `data/rail_pr_raw.txt` 差し替え→push→ build-rail.yml が自動再生成。
-- **市区町村踏破**：`data/visited_cities.json`（別ツール生成JSONを差し替え）。3〜4列、都道府県クリックで訪問市区町村（政令市は市+区）。
+- **市区町村踏破**：`data/visited_cities.json`（別ツール生成JSONから必要な項目だけを「サイト更新」で取り込む）。3〜4列、都道府県クリックで訪問市区町村（政令市は市+区）。
 - **名所制覇**：`data/spot_visits.json`（別ツール生成）。三名泉・三景ほか、訪問チップ。
 - **ドーミーイン踏破**：下記の二層＋Issue運用。
 - レイアウトは全セクション横幅いっぱい可変（.inner=最大1760px）に統一済み。

@@ -5,7 +5,7 @@
   "news_max": 5,
   "news_video_max": 2,
   "channels": {
-    "rail":  { "handle": "@Re_shiyu_travel", "name": "Re:しゆ",            "badge": "Rail",  "category": "旅行|交通",   "channel_id": "" },
+    "rail":  { "handle": "@Re_shiyu_travel", "name": "旅行|鉄道チャンネル", "badge": "Rail",  "category": "旅行|交通",   "channel_id": "" },
     "taiko": { "handle": "@Re_shiyu_taiko",  "name": "太鼓の達人チャンネル", "badge": "Taiko", "category": "太鼓の達人", "channel_id": "" }
   },
   "representative": {
@@ -22,8 +22,12 @@
       { "url": "https://youtu.be/hHwiDI4ynxg", "thumb": "images/video-taiko-4.jpg" }
     ]
   },
+  "news_rename": {
+    "Re:しゆ に新しい動画": "旅行|鉄道チャンネルに新しい動画",
+    "太鼓の達人チャンネル に新しい動画": "太鼓の達人チャンネルに新しい動画"
+  },
   "news_templates": {
-    "video": "{channel} に新しい動画「{title}」を公開しました。",
+    "video": "{channel}に新しい動画「{title}」を公開しました。",
     "blog": "ブログを更新しました：「{title}」",
     "travel": "旅のアルバムに{titles}を追加しました。",
     "ramen": "ラーメンの記録を{count}杯追加しました。",
