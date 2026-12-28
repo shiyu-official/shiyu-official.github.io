@@ -16,6 +16,7 @@ import sys
 import urllib.parse
 import urllib.request
 
+import build_trip_pages
 from build_dormy_visit import ROOT, normalize_date, parse_issue, strip_image_md
 
 GENRES = {"一般": "general", "家系": "iekei", "二郎系": "jiro"}
@@ -139,6 +140,7 @@ def add_travel(fields, number):
         trip["cover"] = trip["photos"][0]["src"]
     doc["trips"].sort(key=lambda t: t["start"], reverse=True)
     save("travel.json", doc)
+    build_trip_pages.build(ROOT)
     return "旅のアルバム「%s」%s%d枚追加しました" % (title, "を作り、写真を" if new else "に写真を", len(pics))
 
 

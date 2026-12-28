@@ -1,5 +1,5 @@
 /* =============================================================
-   album.css — ラーメン（ramen.html）と旅のアルバム（travel.html）
+   album.css — ラーメン（ramen.html）と旅のアルバム（travel.html・travel/）
    写真カード／絞り込み／写真の拡大表示
    ============================================================= */
 
@@ -44,6 +44,12 @@
 .tr-photos figure { margin: 0; }
 .tr-photos .al-open { border-radius: var(--radius); }
 .tr-photos figcaption { padding: .45rem .3rem 0; font-size: .92rem; line-height: 1.6; }
+
+.tr-day { max-width: 1400px; margin: 2.4rem auto 1rem; display: flex; align-items: baseline; gap: .8rem; font-size: 1rem; font-weight: 500; color: var(--muted-color); border-bottom: 1px solid var(--bg-border-color); padding-bottom: .4rem; }
+.tr-day span { font-size: 1.3rem; font-weight: 600; color: var(--primary-dark-color); }
+.post-head .lead { margin-inline: auto; }
+.tr-foot { max-width: 760px; margin-inline: auto; }
+.tr-foot .post-nav { display: grid; }
 
 /* 拡大表示 */
 .al-view { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8, 18, 28, .94); color: #fff; }

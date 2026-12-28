@@ -44,6 +44,7 @@ shiyu-official.github.io/
 │   ├── visited_cities.json  市区町村踏破（「サイト更新」の「踏破データを取り込む」で更新）
 │   ├── spot_visits.json  名所制覇（別ツール生成JSONを差し替え）
 │   └── last_seen.json    自動更新の状態（手動編集しない）
+├── travel/               旅ごとのページ（scripts/build_trip_pages.py が作る。template.html が雛形）
 ├── scripts/update_videos.py   自動更新スクリプト（標準ライブラリのみ）
 ├── .github/workflows/update-videos.yml  定期実行ワークフロー
 ├── images/               画像一式（下記）
@@ -264,7 +265,11 @@ jQuery 3.6.0（main.js用。inview_set は非依存）。
   `blog/<記事の名前>.html`・`data/blog.json`・`sitemap.xml` を作る（`assets create/photo/site_pages.py`）。
   作られた HTML は直接直さず、原稿を直して作り直す。雛形の `{{TITLE}}` などは消さない。
   目次・シェア・前後の記事は `js/blog-article.js` が作る。
-- **旅のアルバム**：`travel.html`（1件は `?id=`）＋ `data/travel.json`。
+- **旅のアルバム**：一覧 `travel.html` ＋ 旅ごとのページ `travel/<id>.html` ＋ `data/travel.json`。
+  旅ごとのページ・共有用の画像（`images/travel/<id>/share-*.jpg`）・サイトマップの旅の行は、`scripts/build_trip_pages.py` が
+  `travel.json` と雛形 `travel/template.html` から作る。直接直さない。「サイト更新」とスマホからの登録の両方がこれを呼ぶ。
+  以前のアドレス `travel.html?id=…` は、旅ごとのページへ移る。
+  写真の `pref`（都道府県）は一覧の地方の絞り込みに使う。無いときは題名の都道府県で決める。絞り込みは旅が4件以上で出る。
 - **ラーメン**：`ramen.html` ＋ `data/ramen.json`。どちらも描画は `js/album.js`、見た目は `css/album.css`。
 - **スマホからの登録**：Issue フォーム `ramen-entry.yml`・`travel-entry.yml` →
   `.github/workflows/photo-entry.yml` → `scripts/build_photo_entry.py`。

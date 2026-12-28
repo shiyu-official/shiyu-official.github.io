@@ -12,49 +12,57 @@
      "src": "images/travel/toya-2026/20260228-5622.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "小幌駅観光"
+     "caption": "小幌駅観光",
+     "pref": "北海道"
     },
     {
      "src": "images/travel/toya-2026/20260228-5666.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "洞爺湖温泉開湯100周年記念碑"
+     "caption": "洞爺湖温泉開湯100周年記念碑",
+     "pref": "北海道"
     },
     {
      "src": "images/travel/toya-2026/20260228-5717.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "ホテルでの夕食"
+     "caption": "ホテルでの夕食",
+     "pref": "北海道"
     },
     {
      "src": "images/travel/toya-2026/20260301-5729.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "洞爺湖に浮かぶ中島と羊蹄山"
+     "caption": "洞爺湖に浮かぶ中島と羊蹄山",
+     "pref": "北海道"
     },
     {
      "src": "images/travel/toya-2026/20260301-5744.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "洞爺サンパレスリゾート＆スパ"
+     "caption": "洞爺サンパレスリゾート＆スパ",
+     "pref": "北海道"
     },
     {
      "src": "images/travel/toya-2026/20260301-5754.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "有珠山展望台"
+     "caption": "有珠山展望台",
+     "pref": "北海道"
     },
     {
      "src": "images/travel/toya-2026/20260301-5780.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "洞爺湖遊覧船"
+     "caption": "洞爺湖遊覧船",
+     "pref": "北海道"
     },
     {
      "src": "images/travel/toya-2026/20260301-5784.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "洞爺湖サミット記念館"
+     "caption": "洞爺湖サミット記念館",
+     "pref": "北海道"
     }
    ]
   },
@@ -70,55 +78,64 @@
      "src": "images/travel/hagi-2026/20260125-5219.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "美祢線 於福駅"
+     "caption": "美祢線 於福駅",
+     "pref": "山口県"
     },
     {
      "src": "images/travel/hagi-2026/20260125-5223.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "於福駅 プラットフォーム"
+     "caption": "於福駅 プラットフォーム",
+     "pref": "山口県"
     },
     {
      "src": "images/travel/hagi-2026/20260125-5231.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "瓦そば"
+     "caption": "瓦そば",
+     "pref": "山口県"
     },
     {
      "src": "images/travel/hagi-2026/20260125-5237.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "秋芳洞"
+     "caption": "秋芳洞",
+     "pref": "山口県"
     },
     {
      "src": "images/travel/hagi-2026/20260125-5247.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "鍾乳洞内（千町田）"
+     "caption": "鍾乳洞内（千町田）",
+     "pref": "山口県"
     },
     {
      "src": "images/travel/hagi-2026/20260125-5267.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "秋吉台（カルスト台地）"
+     "caption": "秋吉台（カルスト台地）",
+     "pref": "山口県"
     },
     {
      "src": "images/travel/hagi-2026/20260125-5288.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "源泉の宿　萩本陣"
+     "caption": "源泉の宿　萩本陣",
+     "pref": "山口県"
     },
     {
      "src": "images/travel/hagi-2026/20260125-5297.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "松下村塾"
+     "caption": "松下村塾",
+     "pref": "山口県"
     },
     {
      "src": "images/travel/hagi-2026/20260125-5300.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "松陰神社"
+     "caption": "松陰神社",
+     "pref": "山口県"
     },
     {
      "src": "images/travel/hagi-2026/20260125-5313.webp",
@@ -130,7 +147,8 @@
      "src": "images/travel/hagi-2026/20260126-5342.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "山県有朋像"
+     "caption": "山県有朋像",
+     "pref": "山口県"
     },
     {
      "src": "images/travel/hagi-2026/20260126-5360.webp",
@@ -148,7 +166,8 @@
      "src": "images/travel/hagi-2026/20260126-5385.webp",
      "w": 1600,
      "h": 1200,
-     "caption": "宇部ラーメン"
+     "caption": "宇部ラーメン",
+     "pref": "山口県"
     }
    ]
   }
