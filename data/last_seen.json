@@ -3,6 +3,7 @@
   "initialized": true,
   "videos": {
     "rail": [
+      "bpTEE0TXPpk",
       "tEfvRN7rcUg",
       "4G6BMdiLvYk",
       "wE-JYCp9N3s",
@@ -16,8 +17,7 @@
       "RCSWi2eDnVI",
       "jygGyURLdso",
       "gjKHRwhzWnw",
-      "JM3sAnLhwL4",
-      "stTijKZZjCI"
+      "JM3sAnLhwL4"
     ],
     "taiko": [
       "xIr4GnsArgc",
@@ -41,6 +41,12 @@
     "post-001"
   ],
   "news": [
+    {
+      "date": "2026.12.31",
+      "tag": "新着動画",
+      "new": true,
+      "text": "旅行|鉄道チャンネルに新しい動画「S-10.寝台特急サンライズ瀬戸・出雲『2027年1月1日 おはよう放送(新年の挨拶)』#サンライズエクスプレス #サンライズ出雲 #サンライズ瀬戸 #新年 #1月1日」を公開しました。"
+    },
     {
       "date": "2026.12.28",
       "tag": "旅の記録",
